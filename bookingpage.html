@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Book a Ride - KekePark</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts - Inter for consistency -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f7fa;
+            min-height: 100vh;
+        }
+
+        /* Navigation - matches login/register pages */
+        .navbar {
+            background: #ffffff;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            padding: 12px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: #1a472a !important;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .navbar-brand img {
+            height: 32px;
+            width: auto;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-nav {
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-nav-outline {
+            background: transparent;
+            border: 1px solid #1a472a;
+            color: #1a472a;
+        }
+
+        .btn-nav-outline:hover {
+            background: #1a472a;
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .btn-nav-primary {
+            background: #1a472a;
+            color: white;
+            border: 1px solid #1a472a;
+        }
+
+        .btn-nav-primary:hover {
+            background: #0f3522;
+            transform: translateY(-1px);
+        }
+
+        /* Main Container */
+        .booking-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 100px 24px 50px;
+        }
+
+        /* Page Header */
+        .page-header {
+            margin-bottom: 28px;
+        }
+
+        .page-header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1e2a3a;
+            margin: 0 0 6px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .page-header h1 i {
+            color: #1a472a;
+            font-size: 1.6rem;
+        }
+
+        .page-header p {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* Booking Card - matches login/register box */
+        .booking-card {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.08);
+            padding: 32px 28px;
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #2c3e2f;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title i {
+            color: #1a472a;
+            font-size: 1rem;
+        }
+
+        /* Route Grid */
+        .route-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-bottom: 32px;
+        }
+
+        .route-option {
+            border: 1.5px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 18px;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            background: white;
+        }
+
+        .route-option:hover {
+            border-color: #1a472a;
+            background: #f8faf8;
+        }
+
+        .route-option.selected {
+            border-color: #1a472a;
+            background: #f8faf8;
+            box-shadow: 0 2px 8px rgba(26, 71, 42, 0.08);
+        }
+
+        .route-option.selected::after {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            color: #1a472a;
+            font-size: 0.85rem;
+        }
+
+        .route-path {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1e2a3a;
+            margin-bottom: 10px;
+        }
+
+        .route-details {
+            display: flex;
+            gap: 16px;
+            color: #6c757d;
+            font-size: 0.75rem;
+        }
+
+        .route-details span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .route-details i {
+            color: #1a472a;
+            font-size: 0.7rem;
+        }
+
+        /* Date Time Grid */
+        .datetime-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 0;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #2c3e2f;
+            margin-bottom: 6px;
+        }
+
+        .form-group label i {
+            color: #1a472a;
+            margin-right: 6px;
+            font-size: 0.8rem;
+        }
+
+        .form-control-custom {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s;
+            background: white;
+        }
+
+        .form-control-custom:focus {
+            outline: none;
+            border-color: #1a472a;
+            box-shadow: 0 0 0 3px rgba(26, 71, 42, 0.1);
+        }
+
+        select.form-control-custom {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236c757d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+        }
+
+        /* Seat Grid - 5 seats */
+        .seat-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .seat-option {
+            border: 1.5px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 14px 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: white;
+        }
+
+        .seat-option:hover:not(.booked) {
+            border-color: #1a472a;
+            background: #f8faf8;
+        }
+
+        .seat-option.selected {
+            border-color: #1a472a;
+            background: #1a472a;
+        }
+
+        .seat-option.selected .seat-number {
+            color: white;
+        }
+
+        .seat-option.selected .seat-status {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .seat-option .seat-number {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #1e2a3a;
+            margin-bottom: 5px;
+        }
+
+        .seat-option .seat-status {
+            font-size: 0.65rem;
+            color: #9ca3af;
+        }
+
+        .seat-option.booked {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: #f3f4f6;
+            border-color: #e5e7eb;
+        }
+
+        .seat-option.booked .seat-number {
+            color: #9ca3af;
+        }
+
+        /* Fare Summary */
+        .fare-summary {
+            background: #f8faf8;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .fare-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            color: #2c3e2f;
+            font-size: 0.9rem;
+        }
+
+        .fare-row.total {
+            border-top: 1.5px solid #e5e7eb;
+            margin-top: 8px;
+            padding-top: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .fare-row.total span:last-child {
+            color: #1a472a;
+            font-size: 1.2rem;
+        }
+
+        /* Book Button - matches login/register */
+        .btn-book {
+            width: 100%;
+            padding: 14px;
+            background: #1a472a;
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-book:hover {
+            background: #0f3522;
+            transform: translateY(-1px);
+        }
+
+        .btn-book i {
+            font-size: 1rem;
+        }
+
+        /* Info Note */
+        .info-note {
+            margin-top: 16px;
+            text-align: center;
+            color: #9ca3af;
+            font-size: 0.75rem;
+        }
+
+        .info-note i {
+            color: #1a472a;
+            margin-right: 5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .booking-container {
+                padding: 90px 16px 40px;
+            }
+
+            .booking-card {
+                padding: 24px 20px;
+            }
+
+            .route-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .datetime-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .seat-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .seat-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .page-header h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation - matches login/register pages -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="navbar-brand">
+                <img src="assets/icons8-auto-rickshaw-94.png" alt="KekePark" onerror="this.src='https://placehold.co/32x32?text=🚖'">
+                KekePark
+            </a>
+            <div class="nav-buttons">
+                <a href="dashboard.html" class="btn-nav btn-nav-outline">
+                    <i class="fas fa-tachometer-alt"></i>
+                    Dashboard
+                </a>
+                <a href="login.html" class="btn-nav btn-nav-primary">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="booking-container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>
+                <i class="fas fa-calendar-plus"></i>
+                Book a Ride
+            </h1>
+            <p>Select your route, date, time and seat to continue</p>
+        </div>
+
+        <!-- Booking Card -->
+        <div class="booking-card">
+            <form id="bookingForm">
+                <!-- Route Selection -->
+                <div class="section-title">
+                    <i class="fas fa-route"></i>
+                    Select Route
+                </div>
+                
+                <div class="route-grid">
+                    <div class="route-option selected" onclick="selectRoute(this, 'Park', 'Northcore', 500)">
+                        <div class="route-path">Park → Northcore</div>
+                        <div class="route-details">
+                            <span><i class="fas fa-clock"></i> 45 mins</span>
+                            <span><i class="fas fa-chair"></i> 5 seats</span>
+                            <span><i class="fas fa-tag"></i> ₦500</span>
+                        </div>
+                    </div>
+
+                    <div class="route-option" onclick="selectRoute(this, 'Park', 'Southcore', 500)">
+                        <div class="route-path">Park → Southcore</div>
+                        <div class="route-details">
+                            <span><i class="fas fa-clock"></i> 45 mins</span>
+                            <span><i class="fas fa-chair"></i> 5 seats</span>
+                            <span><i class="fas fa-tag"></i> ₦500</span>
+                        </div>
+                    </div>
+                    
+                    <div class="route-option" onclick="selectRoute(this, 'Southcore', 'SRS Junction', 500)">
+                        <div class="route-path">Southcore → SRS Junction</div>
+                        <div class="route-details">
+                            <span><i class="fas fa-clock"></i> 45 mins</span>
+                            <span><i class="fas fa-chair"></i> 5 seats</span>
+                            <span><i class="fas fa-tag"></i> ₦500</span>
+                        </div>
+                    </div>
+                    
+                    <div class="route-option" onclick="selectRoute(this, 'Northcore', 'SRS Junction', 500)">
+                        <div class="route-path">Northcore → SRS Junction</div>
+                        <div class="route-details">
+                            <span><i class="fas fa-clock"></i> 45 mins</span>
+                            <span><i class="fas fa-chair"></i> 5 seats</span>
+                            <span><i class="fas fa-tag"></i> ₦500</span>
+                        </div>
+                    </div>
+
+                    <div class="route-option" onclick="selectRoute(this, 'Northcore', 'Wurukum', 800)">
+                        <div class="route-path">Northcore → Wurukum</div>
+                        <div class="route-details">
+                            <span><i class="fas fa-clock"></i> 55 mins</span>
+                            <span><i class="fas fa-chair"></i> 5 seats</span>
+                            <span><i class="fas fa-tag"></i> ₦800</span>
+                        </div>
+                    </div>
+
+                    <div class="route-option" onclick="selectRoute(this, 'Southcore', 'Wurukum', 800)">
+                        <div class="route-path">Southcore → Wurukum</div>
+                        <div class="route-details">
+                            <span><i class="fas fa-clock"></i> 55 mins</span>
+                            <span><i class="fas fa-chair"></i> 5 seats</span>
+                            <span><i class="fas fa-tag"></i> ₦800</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Date and Time -->
+                <div class="section-title">
+                    <i class="fas fa-clock"></i>
+                    Select Date & Time
+                </div>
+
+                <div class="datetime-grid">
+                    <div class="form-group">
+                        <label><i class="fas fa-calendar"></i> Date</label>
+                        <input type="date" class="form-control-custom" id="bookingDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-clock"></i> Time</label>
+                        <select class="form-control-custom" id="bookingTime" required>
+                            <option value="">Select time</option>
+                            <option value="06:00">06:00 AM</option>
+                            <option value="07:00">07:00 AM</option>
+                            <option value="08:00">08:00 AM</option>
+                            <option value="09:00">09:00 AM</option>
+                            <option value="10:00">10:00 AM</option>
+                            <option value="11:00">11:00 AM</option>
+                            <option value="12:00">12:00 PM</option>
+                            <option value="13:00">01:00 PM</option>
+                            <option value="14:00">02:00 PM</option>
+                            <option value="15:00">03:00 PM</option>
+                            <option value="16:00">04:00 PM</option>
+                            <option value="17:00">05:00 PM</option>
+                            <option value="18:00">06:00 PM</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Seat Selection - 5 seats -->
+                <div class="section-title">
+                    <i class="fas fa-chair"></i>
+                    Select Seat (5 seats per keke)
+                </div>
+
+                <div class="seat-grid">
+                    <div class="seat-option available selected" onclick="selectSeat(this, 1)">
+                        <div class="seat-number">Seat 1</div>
+                        <div class="seat-status">Available</div>
+                    </div>
+                    
+                    <div class="seat-option available" onclick="selectSeat(this, 2)">
+                        <div class="seat-number">Seat 2</div>
+                        <div class="seat-status">Available</div>
+                    </div>
+                    
+                    <div class="seat-option booked">
+                        <div class="seat-number">Seat 3</div>
+                        <div class="seat-status">Booked</div>
+                    </div>
+                    
+                    <div class="seat-option available" onclick="selectSeat(this, 4)">
+                        <div class="seat-number">Seat 4</div>
+                        <div class="seat-status">Available</div>
+                    </div>
+                    
+                    <div class="seat-option available" onclick="selectSeat(this, 5)">
+                        <div class="seat-number">Seat 5</div>
+                        <div class="seat-status">Available</div>
+                    </div>
+                </div>
+
+                <!-- Fare Summary -->
+                <div class="fare-summary" id="fareSummary">
+                    <div class="fare-row">
+                        <span>Route fare</span>
+                        <span id="routeFare">₦500</span>
+                    </div>
+                    <div class="fare-row">
+                        <span>Service fee</span>
+                        <span>₦0</span>
+                    </div>
+                    <div class="fare-row total">
+                        <span>Total amount</span>
+                        <span id="totalFare">₦500</span>
+                    </div>
+                </div>
+
+                <!-- Book Button -->
+                <button type="submit" class="btn-book">
+                    <i class="fas fa-bolt"></i>
+                    Confirm Booking
+                </button>
+
+                <div class="info-note">
+                    <i class="fas fa-info-circle"></i>
+                    Pay cash to the driver when you board
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        // Set today's date as minimum and default
+        const today = new Date().toISOString().split('T')[0];
+        const dateInput = document.getElementById('bookingDate');
+        dateInput.min = today;
+        dateInput.value = today;
+
+        // Route data
+        let selectedRoute = {
+            from: 'Park',
+            to: 'Northcore',
+            fare: 500
+        };
+
+        let selectedSeat = 1;
+        let currentFare = 500;
+
+        // Route selection
+        function selectRoute(element, from, to, fare) {
+            // Remove selected class from all routes
+            document.querySelectorAll('.route-option').forEach(route => {
+                route.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked route
+            element.classList.add('selected');
+            
+            // Store selected route
+            selectedRoute = { from, to, fare };
+            currentFare = fare;
+            
+            // Update fare display
+            document.getElementById('routeFare').innerHTML = `₦${fare}`;
+            document.getElementById('totalFare').innerHTML = `₦${fare}`;
+            
+            console.log(`Route selected: ${from} → ${to} (₦${fare})`);
+        }
+
+        // Seat selection
+        function selectSeat(element, seatNumber) {
+            // Check if seat is booked
+            if (element.classList.contains('booked')) {
+                alert('Sorry, this seat is already booked');
+                return;
+            }
+            
+            // Remove selected class from all available seats
+            document.querySelectorAll('.seat-option.available').forEach(seat => {
+                seat.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked seat
+            element.classList.add('selected');
+            selectedSeat = seatNumber;
+            console.log(`Seat ${seatNumber} selected`);
+        }
+
+        // Confirm booking
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const date = document.getElementById('bookingDate').value;
+            const time = document.getElementById('bookingTime').value;
+            
+            // Validation
+            if (!time) {
+                alert('⚠️ Please select a time for your ride');
+                return false;
+            }
+            
+            if (!date) {
+                alert('⚠️ Please select a date');
+                return false;
+            }
+            
+            // Format date
+            const formattedDate = new Date(date).toLocaleDateString('en-US', {
+                weekday: 'short',
+                day: 'numeric',
+                month: 'short',
+                year: 'numeric'
+            });
+            
+            // Generate booking reference
+            const bookingRef = 'KP' + Math.floor(10000 + Math.random() * 90000);
+            
+            // Show confirmation
+            alert(`
+✅ BOOKING CONFIRMED!
+━━━━━━━━━━━━━━━━━━━━
+Reference: ${bookingRef}
+Route: ${selectedRoute.from} → ${selectedRoute.to}
+Date: ${formattedDate}
+Time: ${time}
+Seat: ${selectedSeat}
+Fare: ₦${currentFare}
+━━━━━━━━━━━━━━━━━━━━
+Please arrive 5 minutes before departure.
+Show this reference to the driver.
+            `);
+            
+            // Redirect to dashboard or bookings page
+            window.location.href = 'dashboard.html';
+            return false;
+        });
+
+        // Console welcome
+        console.log('🚖 KekePark - Book a Ride (5 seats)');
+    </script>
+</body>
+</html>
